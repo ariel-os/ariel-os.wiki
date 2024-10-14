@@ -1,3 +1,3 @@
 Welcome to the RIOT-rs wiki!
 
-- [[Thesis Subject]]
+- [[Thesis Subjects]]
