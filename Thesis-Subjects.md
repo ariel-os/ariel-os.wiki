@@ -1,0 +1,1 @@
+Here is a list of possible subjects for writing a theses (Masters, ...) around RIOT-rs:
