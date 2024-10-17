@@ -1,8 +1,8 @@
 Here is a list of possible subjects for writing a theses (Masters, ...) around RIOT-rs:
 
-- DTLS no_std no alloc implementation
+- [DTLS](https://datatracker.ietf.org/doc/html/rfc8094) no_std no alloc implementation
 - CI Hardware-in-the-Loop support
-- Lingua Franca reactor no_std no alloc
+- Lingua Franca reactor (no_std no alloc version of [this](https://github.com/lf-lang/reactor-rs))
 - async mqtt client (add async to [minimq](https://github.com/quartiq/minimq)?)
 - laze: explore integrating SAT solver into dependency resolution
 
