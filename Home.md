@@ -1,7 +1,7 @@
 Welcome to the RIOT-rs wiki!
 This serves as landing page.
 
-- [[Thesis Subjects]]
+- [[Potential MSc / BA thesis topics]]
 
-Just wrote a new wiki entry?
-Add a link above to your page!
+*Just wrote a new wiki entry?
+Add a link above to your page!*
