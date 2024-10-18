@@ -7,5 +7,6 @@ Here is a list of possible subjects for writing a theses (Masters, ...) around R
 - Build system: explore integrating SAT solver into dependency resolution in [laze](https://github.com/kaspar030/laze) 
 - Cryptography: [rustcrypto](https://github.com/rustcrypto) integration and benchmarks
 - Hardware support: embedded-hal-async support for the [atsamd crate](https://github.com/atsamd-rs/atsamd/pull/635) to add MicroChip hardware support
+- TinyML: rustify + integrate the on-device benchmark worker of [RIOT-ML](https://github.com/TinyPART/RIOT-ML) (including using FFI to call the ML model in C)
 
 *Also be sure to take a look at the [good first issues](https://github.com/future-proof-iot/RIOT-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) in the repo!*
