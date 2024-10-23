@@ -8,7 +8,7 @@ Here is a list of possible subjects for writing a theses (Masters, ...) around R
 - Cryptography: [rustcrypto](https://github.com/rustcrypto) integration and benchmarks
 - Hardware support: embedded-hal-async support for the [atsamd crate](https://github.com/atsamd-rs/atsamd/pull/635) to add MicroChip hardware support, focus first on SAMD51, SAML21 or SAME54
 - TinyML: rustify + integrate the on-device benchmark worker of [RIOT-ML](https://github.com/TinyPART/RIOT-ML) (using FFI to call the ML model in C)
-- Application layer connectivity: add [Matter](https://github.com/project-chip/connectedhomeip) support
+- Application layer connectivity: add [Matter](https://github.com/project-chip/connectedhomeip) support, for example based on [rs-matter](https://github.com/RIOT-OS/rust-riot-wrappers/pull/92/files)
 
 
 *Also be sure to take a look at the [good first issues](https://github.com/future-proof-iot/RIOT-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) in the repo!*
