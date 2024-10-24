@@ -4,6 +4,7 @@ Here is a list of possible subjects for writing a theses (Masters, ...) around R
 - CI: add Hardware-in-the-Loop support
 - Time synchronization: Lingua Franca reactor (no_std, no alloc version for [this](https://github.com/lf-lang/reactor-rs) or [that](https://github.com/erlingrj/reactor-uc ))
 - Network protocol: async mqtt client (add async to [minimq](https://github.com/quartiq/minimq)?)
+- Link layer: integrate and test LoRa support, e.g. with [lora-rs](https://github.com/lora-rs/lora-rs) crates
 - Build system: explore integrating SAT solver into dependency resolution in [laze](https://github.com/kaspar030/laze) 
 - Cryptography: [rustcrypto](https://github.com/rustcrypto) integration and benchmarks
 - Hardware support: embedded-hal-async support for the [atsamd crate](https://github.com/atsamd-rs/atsamd/pull/635) to add MicroChip hardware support, focus first on SAMD51, SAML21 or SAME54
