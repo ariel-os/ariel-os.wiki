@@ -1,4 +1,4 @@
-Below is a list of possible subjects for writing a theses (Masters, ...) around RIOT-rs and embedded Rust. For more details if interest: contact emmanuel.baccelli@fu-berlin.de (and/or another maintainer).
+Below is a list of possible subjects for writing a theses (Masters, ...) around RIOT-rs and embedded Rust. For more details if interest: contact emmanuel.baccelli@fu-berlin.de and/or another maintainer.
 
 - Security: [DTLS](https://datatracker.ietf.org/doc/html/rfc8094) no_std, no alloc implementation
 - CI: add Hardware-in-the-Loop support
