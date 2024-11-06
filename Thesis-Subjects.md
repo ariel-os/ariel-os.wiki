@@ -1,6 +1,6 @@
 Below is a list of possible subjects for writing a theses (Masters, ...) around RIOT-rs and embedded Rust. For more details if interest: contact emmanuel.baccelli@fu-berlin.de and/or another maintainer.
 
-- Security: [DTLS](https://datatracker.ietf.org/doc/html/rfc8094) no_std, no alloc implementation (for instance look at [minimq](https://crates.io/crates/minimq))
+- Security: [DTLS](https://datatracker.ietf.org/doc/html/rfc8094) no_std, no alloc implementation 
 - CI: add Hardware-in-the-Loop support
 - Time synchronization: Lingua Franca reactor (no_std, no alloc version for [this](https://github.com/lf-lang/reactor-rs) or [that](https://github.com/erlingrj/reactor-uc ))
 - Network protocol: async mqtt client (add async to [minimq](https://github.com/quartiq/minimq)?)
