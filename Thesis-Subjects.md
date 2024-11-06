@@ -11,5 +11,6 @@ Here is a list of possible subjects for writing a theses (Masters, ...) around R
 - TinyML: rustify + integrate the on-device benchmark worker of [RIOT-ML](https://github.com/TinyPART/RIOT-ML) (using FFI to call the ML model in C)
 - Application layer connectivity: add [Matter](https://github.com/project-chip/connectedhomeip) support, for example based on [rs-matter](https://github.com/RIOT-OS/rust-riot-wrappers/pull/92/files)
 - Power Management, low-power support. Design and implement a practical, portable power management solution. Something like [RIOT-c`s pm_layered](https://doc.riot-os.org/group__sys__pm__layered.html) but awesome.
+- Application layer: integrate WASM support (also see post on [no_std and wasm](https://hackmd.io/@alxiong/rust-no-std))
 
 *Also be sure to take a look at the [good first issues](https://github.com/future-proof-iot/RIOT-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) in the repo!*
