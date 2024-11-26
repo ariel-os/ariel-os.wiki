@@ -13,7 +13,7 @@ Below is a list of possible subjects for writing a theses (Masters, ...) around 
 - Power Management, low-power support. Design and implement a practical, portable power management solution. Something like [RIOT's pm_layered](https://doc.riot-os.org/group__sys__pm__layered.html) but awesome.
 - Application layer: integrate WASM support (also see post on [no_std and wasm](https://hackmd.io/@alxiong/rust-no-std))
 - Post-quantum crypto: integrate and evaluate hash-based signatures (for instance [LMS](https://github.com/Fraunhofer-AISEC/hbs-lms-rust))
-- add [BTHome](https://lwn.net/Articles/925125/) support, with security layer (e.g.IETF stack COSE, EDHOC) above/independent of BLE security 
-- add MPU support on several microcontroller architectures (e.G. Cortex-M and RISC-V)
+- add [BTHome](https://lwn.net/Articles/925125/) support, with security layer (e.g. using IETF stack COSE, EDHOC) above/independent of BLE security 
+- add MPU support on several microcontroller architectures (e.g. Cortex-M and RISC-V). Goals: stack smashing protection, and/or sandboxing some processes
 
 *Also be sure to take a look at the [good first issues](https://github.com/future-proof-iot/RIOT-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) in the repo!*
