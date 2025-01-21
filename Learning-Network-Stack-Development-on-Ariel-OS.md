@@ -15,3 +15,6 @@ Luckily, there were already some fitting examples which I could use as a startin
 
 1. "tcp-echo" - launches a TCP service that acts as a input-output loopback
 2. "blinky" - toggles the LED on and off according to a set duration
+
+To combine the two functionalities, I first had to think of a simple, String-based protocol to switch the LED on and off. In this very straightforward case, sending a "1" to turn the light on and a "0" to turn it off seemed adequate enough. For every other input, the state of the LED should remain unchaged. 
+The previously existing "tcp-echo" example already provides measures to read received TCP messages into a character buffer of 4kb. However, instead of agnostically sending back the received message contents in the buffer, it was then necessary to parse the input into a String and establish a control flow. As can be seen in the "blinky" example, Ariel OS already contains a functioning driver for the LED peripheral which can be used out of the box. Should the message contain any other String than "0" or "1", loopback still works by default. 
