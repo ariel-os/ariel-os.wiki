@@ -1,5 +1,3 @@
-# Learning Network Stack Development on Ariel OS
-
 ## Intro
 
 As a part of my Master's thesis, I am currently acquiring sufficient knowledge for implementing additional network layers on Ariel OS. The goal is to eventually provide an asynchronous no_std variant of an MQTT client over TLS.
