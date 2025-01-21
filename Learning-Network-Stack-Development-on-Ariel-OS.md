@@ -13,8 +13,41 @@ As my first programming task, I was instructed to write some code that is able t
 
 Luckily, there were already some fitting examples which I could use as a starting point:
 
-1. "tcp-echo" - launches a TCP service that acts as a input-output loopback
-2. "blinky" - toggles the LED on and off according to a set duration
+1. "[tcp-echo](https://github.com/ariel-os/ariel-os/blob/0f60d0c61154ddc02035694f4690c9c956073ee7/examples/tcp-echo/src/main.rs)" - launches a TCP service that acts as a input-output loopback
+2. "[blinky](https://github.com/ariel-os/ariel-os/blob/0f60d0c61154ddc02035694f4690c9c956073ee7/examples/blinky/src/main.rs)" - toggles the LED on and off according to a set duration
 
 To combine the two functionalities, I first had to think of a simple, String-based protocol to switch the LED on and off. In this very straightforward case, sending a "1" to turn the light on and a "0" to turn it off seemed adequate enough. For every other input, the state of the LED should remain unchaged. 
-The previously existing "tcp-echo" example already provides measures to read received TCP messages into a character buffer of 4kb. However, instead of agnostically sending back the received message contents in the buffer, it was then necessary to parse the input into a String and establish a control flow. As can be seen in the "blinky" example, Ariel OS already contains a functioning driver for the LED peripheral which can be used out of the box. Should the message contain any other String than "0" or "1", loopback still works by default. 
+
+The previously existing "tcp-echo" example already provides measures to read received TCP messages into a character buffer of 4kb. 
+
+```rust
+let mut buf = [0; 4096];
+```
+
+However, instead of agnostically sending back the received message contents in the buffer, it was then necessary to parse the input into a String and establish a control flow. 
+
+```rust
+let msg = match core::str::from_utf8(&buf[..n]) {
+    Ok(it) => it.trim(),
+    Err(_) => {
+        info!("encoding error");
+        break;
+    }
+};
+
+...
+
+match msg {
+    "0" => {
+        led.set_high();
+        r = socket.write_all(b"LED turned off\r\n").await;
+    }
+    "1" => {
+        led.set_low();
+        r = socket.write_all(b"LED turned on\r\n").await;
+    }
+    _ => r = socket.write_all(&buf[..n]).await,
+}
+```
+
+As can also be seen in the "blinky" example, Ariel OS already contains a functioning driver for the LED peripheral which can be used out of the box. Should the message contain any other String than "0" or "1", loopback still works by default. 
