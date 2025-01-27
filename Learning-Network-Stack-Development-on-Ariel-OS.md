@@ -50,6 +50,18 @@ match msg {
 }
 ```
 
-As can also be seen in the "blinky" example, Ariel OS already contains a functioning driver for the LED peripheral which can be used out of the box. Should the message contain any other String than "0" or "1", loopback still works by default. 
+As can also be seen in the "blinky" example, Ariel OS already contains a functioning driver for the LED peripheral which can be used out of the box. Should the message contain any other String than "0" or "1", loopback still works by default.
+
+In order for Laze to recognize the new program and complete the build successfully, the new "tcp-blinky" folder had yet to be added to the configuration in `examples/laze.yaml`. Building and flashing can then occur in a single step by executing `laze build -b nrf52840dk run`.
+
+The final step before being able to interact with the program is fixing the network configuration. According to my experience this has to be done every time after flashing or reconnecting the device. Luckily, this procedure consists of just 3 commands:
+
+```bash
+$ sudo ip address add 10.42.0.1/24 dev <WIRED_NETWORK_INTERFACE>
+$ sudo ip link set up dev <WIRED_NETWORK_INTERFACE>
+$ sudo ip address show dev <WIRED_NETWORK_INTERFACE>
+```
+
+Afterwards, a connection can be established via `telnet 10.42.0.61 1234` during which the LED can be toggled by entering either a "0" or a "1".
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/tcp-blinky
