@@ -5,7 +5,9 @@ In order to document my onboarding process, I am writing this blog which will co
 
 ## Hardware
 
-For testing I am using a Nordic nRF52840dk development kit. This single-board computer comes with several peripherals like a 2.4 GHz antenna, multiple programmable LEDs, an on-board USB debugging probe and more. Since Ariel OS fully supports it, this will be my main development hardware.
+For testing I am using a [Nordic nRF52840dk](https://www.nordicsemi.com/Products/Development-hardware/nRF52840-DK) development kit. This single-board computer comes with several peripherals like a 2.4 GHz antenna, multiple programmable LEDs, an on-board USB debugging probe by J-Link and more. Since Ariel OS fully supports it, this will be my main development hardware. I will be using this device, if not stated otherwise.
+
+Additionally, I will also be using a [Raspberry Pi Pico W](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#picow-technical-specification) as a secondary development unit when the need for it arises. To be able to program it, an external [Debug Probe](https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html) using the CMSIS-DAP standard will have to be connected accordingly.
 
 ## Example Program for LED Manipulation via Telnet
 
