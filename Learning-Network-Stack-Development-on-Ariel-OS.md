@@ -70,7 +70,7 @@ The complete code is available here: https://github.com/marvellousmarvolo/ariel-
 
 ## LED Manipulation via Basic Protocol Between Two Nodes
 
-Taking the aforementioned application one step further, I tried implementing a TCP-based client that would be able to trigger the LED state of a server which is running "tcp-blinky". The initial idea was to establish a TCP connection with the listener by pressing a button on one device, which would then toggle the LED state of the second device. Unfortunately, the Raspberry Pi Pico W which I used as my second Ariel OS device had neither an onboard button nor an accessible LED (it was moved to one of the GPIO pins in the WiFi version). It could therefore not serve as either sender or receiver in this setup.
+Taking the aforementioned application one step further, I tried implementing a TCP-based client that would be able to trigger the LED state of a server which is running "tcp-blinky". The initial idea was to establish a TCP connection with the listener by pressing a button on one device, which would then toggle the LED state of the second device. Unfortunately, the Raspberry Pi Pico W which I used as my second Ariel OS device had neither an onboard button nor an accessible LED ([it was moved from GPIO to the WiFi chip in the W version](https://github.com/rp-rs/rp-hal/issues/525)). It could therefore not serve as either sender or receiver in this setup.
 
 > NOTE: When compiling for the Raspberry Pi Pico W, additional parameters have to be passed so that it does not default to establishing a WiFi connection, but instead uses a wired one:
 >
