@@ -67,3 +67,32 @@ $ sudo ip address show dev <WIRED_NETWORK_INTERFACE>
 Afterwards, a connection can be established via `telnet 10.42.0.61 1234` during which the LED can be toggled by entering either a "0" or a "1".
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/tcp-blinky
+
+## LED Manipulation via Basic Protocol Between Two Nodes
+
+Taking the aforementioned application one step further, I tried implementing a TCP-based client that would be able to trigger the LED state of a server which is running "tcp-blinky". The initial idea was to establish a TCP connection with the listener by pressing a button on one device, which would then toggle the LED state of the second device. Unfortunately, the Raspberry Pi Pico W which I used as my second Ariel OS device had neither an onboard button nor an accessible LED (it was moved to one of the GPIO pins in the WiFi version). It could therefore not serve as either sender or receiver in this setup.
+
+As a workaround, I decided to trigger the LED with a time-based sender instead (for now). The program switches a boolean variable called "toggle" from true to false and vice versa in a loop and sends a "0" or a "1" respectively. To create some pause between the messages, the program is instructed to wait for one second at the end of each loop.
+
+```rust
+loop {
+    let msg = match toggle {
+        false => b"0",
+        true => b"1",
+    };
+
+    match socket.write_all(msg).await {
+        Ok(()) => {
+            info!("sent: {}", msg);
+        }
+        Err(e) => {
+            info!("write error: {:?}", e);
+            break;
+        }
+    };
+
+    toggle = !toggle;
+    Timer::after(Duration::from_millis(1000)).await;
+}
+```
+
