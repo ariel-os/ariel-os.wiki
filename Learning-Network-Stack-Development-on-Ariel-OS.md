@@ -96,3 +96,33 @@ loop {
 }
 ```
 
+Special attention has to be paid to configuring the network sockets. In order to successfully connect to the "tcp-blinky" receiver, the static IP address has to be known beforehand and hardcoded like below.
+
+```rust
+info!("Connecting to 10.42.0.62:1234...");
+if let Err(e) = socket
+    .connect(embassy_net::IpEndpoint::new(
+        IpAddress::v4(10, 42, 0, 62),
+        1234,
+      ))
+      .await
+{
+    info!("connect error: {:?}", e);
+    continue;
+}
+```
+
+On top of that, both IP addresses - sender and receiver - have to be present in the same network. Only by default, they appear locally as two distinct network interfaces, which can not directly establish a connection to each other. To fix that, the interfaces have to be linked virtually by creating a [network bridge](https://wiki.archlinux.org/title/Network_bridge). After flashing the applications on their respective microcontrollers, this can be achieved using the command line tool "brctl" like so:
+
+```bash
+$ sudo brctl addbr br0
+$ sudo ip link set up dev br0
+$ sudo brctl addif <INTERFACE_1>
+$ sudo brctl addif <INTERFACE_2>
+```
+
+As a result, the LED should now blink in regular intervals like in this video:
+
+https://github.com/user-attachments/assets/0107afbf-bf92-4c73-90a6-b8b01d1fb857
+
+The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/tcp-blinky-sender
