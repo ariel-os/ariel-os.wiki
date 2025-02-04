@@ -132,3 +132,37 @@ As a result, the LED should now blink in regular intervals like in this video:
 https://github.com/user-attachments/assets/0107afbf-bf92-4c73-90a6-b8b01d1fb857
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/tcp-blinky-sender
+
+### Adding Button Support
+
+Previously missing from the implementation was support for a button triggered LED toggle. Luckily, the [Ariel OS documentation](https://github.com/ariel-os/ariel-os/blob/main/book/src/application.md#obtaining-peripheral-access) offers some hints on how to add input type peripherals by using the `definePeripherals!` macro. Similar to how the LED peripherals were referenced before, buttons can also be made accessible by configuring their respective pins for each board separately.
+
+```rust
+use ariel_os::hal::peripherals;
+
+#[cfg(context = "nrf52840dk")]
+ariel_os::hal::define_peripherals!(ButtonPeripherals { btn1: P0_11 });
+
+#[cfg(context = "nrf5340dk")]
+ariel_os::hal::define_peripherals!(ButtonPeripherals { btn1: P0_23 });
+```
+
+The button status - 'high' or 'low' - can then be queried by first defining a GPIO Input object, which in turn offers methods like `is_low()`. To make sure that button presses can be registered distinctly, a timeout of 1 second will be activated after each press.
+
+```rust
+let button = Input::new(peripherals.btn1, Pull::Up);
+
+[...]
+
+loop {
+    if button.is_low() {
+
+        [...]
+
+        Timer::after(Duration::from_millis(1000)).await;
+        toggle = !toggle;
+    }
+}
+```
+
+The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/tcp-blinky-button-sender
