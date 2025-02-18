@@ -169,7 +169,7 @@ The complete code is available here: https://github.com/marvellousmarvolo/ariel-
 
 ## Network Abstraction Layer
 
-When implementing a network stack it is of the utmost importance to provide a clean separation of layers, in order to support different protocols on top of each other. One way of assuring compatibility between modules is to offer a standardized interface such as a so called Network Abstraction Layer (NAL). In the context of embedded Rust, crates like [embedded_nal](https://docs.rs/embedded-nal/latest/embedded_nal/) contain the necessary traits that need to be implemented to deliver the desired interoperability of network modules.
+When implementing a network stack it is of the utmost importance to provide a clean separation of layers, in order to support different protocols on top of each other. One way of assuring compatibility between modules is to offer a standardized interface such as a so called "Network Abstraction Layer" (NAL). In the context of embedded Rust, crates like [embedded_nal](https://docs.rs/embedded-nal/latest/embedded_nal/) contain the necessary traits that need to be implemented to deliver the desired interoperability of network modules.
 
 Since the embassy_net crate that Ariel OS uses for most of its network features does not natively support embedded_nal, it will have to be implemented manually for applications like MQTT at some point. At the time of writing however, Ariel OS does not yet fully support embedded_nal. One exception being an experimental and only partial (just UDP) adoption of embedded_nal_async for the planned support of CoAP, which can – with some adjustment – be repurposed for other uses as well.
 
@@ -203,4 +203,12 @@ The complete code is available here: https://github.com/marvellousmarvolo/ariel-
 
 ## MQTT-SN Basics
 
+TODO: mosquitto broker
+
 Besides the very popular main edition of the MQTT protocol ([currently version 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)) there is also a sister version which is intended for sensor networks and therefore appropriately named [MQTT-SN](https://groups.oasis-open.org/higherlogic/ws/public/document?document_id=66091). It is very comparable to MQTT 5 in structure and function but simpler and offers some additional functionality like connectionless sending. It is especially interesting for the current state of Ariel OS because it can use UDP (amongst others) instead of TCP and could therefore be implemented on top of the existing embedded_nal_async example.
+
+MQTT-SN can interface with existing MQTT infrastructure by bridging the communication over a so called "gateway" that translates between the SN-clients and the broker.
+
+![image](https://github.com/user-attachments/assets/6d95f3fa-95b9-44a6-a2e1-df919a9e92c7)
+
+<sup>image taken from [MQTT-SN specification, p.5](https://groups.oasis-open.org/higherlogic/ws/public/download/66091/MQTT-SN_spec_v1.2.pdf])</sup>
