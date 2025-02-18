@@ -171,5 +171,28 @@ The complete code is available here: https://github.com/marvellousmarvolo/ariel-
 
 When implementing a network stack it is of the utmost importance to provide a clean separation of layers, in order to support different protocols on top of each other. One way of assuring compatibility between modules is to offer a standardized interface such as a so called Network Abstraction Layer (NAL). In the context of embedded Rust, crates like [embedded_nal](https://docs.rs/embedded-nal/latest/embedded_nal/) contain the necessary traits that need to be implemented to deliver the desired interoperability of network modules.
 
-Since the embassy_net crate that Ariel OS uses for most of its network features does not natively support embedded_nal, it will have to be implemented for applications like MQTT at some point in the future. At the time of writing however, Ariel OS does not yet fully support embedded_nal. One exception being an experimental and only partial adoption of embedded_nal_async for the planned support of CoAP, that with some adjustment can be repurposed for other uses as well.
+Since the embassy_net crate that Ariel OS uses for most of its network features does not natively support embedded_nal, it will have to be implemented manually for applications like MQTT at some point. At the time of writing however, Ariel OS does not yet fully support embedded_nal. One exception being an experimental and only partial (just UDP) adoption of embedded_nal_async for the planned support of CoAP, which can – with some adjustment – be repurposed for other uses as well.
 
+To test the integration of embedded_nal_async, I modified the udp_echo example by adding the aforementioned CoAP-specific traits and utility files as a dependency. All transitive dependency crates of this implementation had to be added as well. Afterwards, a UDP listener could be created like so:
+
+```rust
+info!("Listening on UDP:1234...");
+let local: SocketAddr = "10.42.0.61:1234".parse().unwrap();
+let mut unconnected = match udp_nal::UnconnectedUdp::bind_multiple(socket, local).await {
+    Ok(unconnected_udp) => unconnected_udp,
+    Err(_) => {
+        info!("bind error");
+        break;
+    }
+};
+```
+
+The `unconnected` object can then be used to send or receive messages over UDP like below.
+
+```rust
+let (n, local, remote) = match unconnected.receive_into(&mut buf).await { ... }
+
+[...]
+
+match unconnected.send(local, remote, &buf[..n]).await { ...}
+```
