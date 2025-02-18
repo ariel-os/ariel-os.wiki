@@ -200,3 +200,7 @@ match unconnected.send(local, remote, &buf[..n]).await { ...}
 In the near future, a complete adoption of embedded_nal and embedded_nal_async is planned.
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/embedded-nal-async-example
+
+## MQTT-SN Basics
+
+Besides the very popular main edition of the MQTT protocol ([currently version 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)) there is also a sister version which is intended for sensor networks and therefore appropriately named [MQTT-SN](https://groups.oasis-open.org/higherlogic/ws/public/document?document_id=66091). It is very comparable to MQTT 5 in structure and function but simpler and offers some additional functionality like connectionless sending. It is especially interesting for the current state of Ariel OS because it can use UDP (amongst others) instead of TCP and could therefore be implemented on top of the existing embedded_nal_async example.
