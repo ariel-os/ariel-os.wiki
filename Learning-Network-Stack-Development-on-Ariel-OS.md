@@ -201,9 +201,11 @@ In the near future, a complete adoption of embedded_nal and embedded_nal_async i
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/embedded-nal-async-example
 
-## MQTT-SN Basics
+## MQTT Broker
 
 TODO: mosquitto broker
+
+## MQTT-SN Basics
 
 Besides the very popular main edition of the MQTT protocol ([currently version 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)) there is also a sister version which is intended for sensor networks and therefore appropriately named [MQTT-SN](https://groups.oasis-open.org/higherlogic/ws/public/document?document_id=66091). It is very comparable to MQTT 5 in structure and function but simpler and offers some additional functionality like connectionless sending. It is especially interesting for the current state of Ariel OS because it can use UDP (amongst others) instead of TCP and could therefore be implemented on top of the existing embedded_nal_async example.
 
@@ -211,4 +213,13 @@ MQTT-SN can interface with existing MQTT infrastructure by bridging the communic
 
 ![image](https://github.com/user-attachments/assets/6d95f3fa-95b9-44a6-a2e1-df919a9e92c7)
 
-<sup>image taken from [MQTT-SN specification, p.5](https://groups.oasis-open.org/higherlogic/ws/public/download/66091/MQTT-SN_spec_v1.2.pdf])</sup>
+<sup>Image taken from [MQTT-SN specification, p.5](https://groups.oasis-open.org/higherlogic/ws/public/download/66091/MQTT-SN_spec_v1.2.pdf])</sup>
+
+To test the functionality of MQTT-SN against readily available gateway/broker setups, a rudimentary protocol implementation is needed. According to the specification, the simplest way of achieving this would involve the use of Quality-of-Service level -1, which is exclusive to MQTT-SN and enables sending without prior establishing a connection. The proper message type would then be PUBLISH and must be constructed in the following way:
+
+1. **Length** (1 octet) – length of the whole message in bytes
+2. **Message Type** (1 octet) – one of the many message types like PUBLISH encoded in a hexadecimal value
+3. **Flags** (1 octet) – options regarding QoS, message retention, last will, etc.
+4. **Topic ID** (2 octets) – name or ID of topic on which to publish the data
+5. **Message ID** (2 octets) – only relevant for QoS 1 or 2, else 0x0000
+6. **Data** (n octets) – the payload to publish
