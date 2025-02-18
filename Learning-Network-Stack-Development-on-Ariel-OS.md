@@ -166,3 +166,8 @@ loop {
 ```
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/tcp-blinky-button-sender
+
+## Network Abstraction Layer
+When implementing a network stack it is of the utmost importance to provide a clean separation of layers, in order to support different protocols on top of each other. One way of assuring compatibility between modules is to offer a standardized interface such as a so called Network Abstraction Layer (NAL). In the context of embedded Rust, crates like embedded_nal contain the necessary traits that need to be implemented to deliver the desired interoperability of network modules.
+
+Since the embassy_net crate that Ariel OS uses for most of its network features does not natively support embedded_nal, it will have to be implemented for applications like MQTT.
