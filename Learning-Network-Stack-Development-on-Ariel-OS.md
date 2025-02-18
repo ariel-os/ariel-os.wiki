@@ -197,4 +197,6 @@ let (n, local, remote) = match unconnected.receive_into(&mut buf).await { ... }
 match unconnected.send(local, remote, &buf[..n]).await { ...}
 ```
 
+In the near future, a complete adoption of embedded_nal and embedded_nal_async is planned.
+
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/embedded-nal-async-example
