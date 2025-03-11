@@ -248,6 +248,8 @@ match unconnected.send(local, remote, &send_buf[..length as usize]).await{
 }
 ```
 
+Unlike in the UDP example before, the MQTT message will this time not be sent as a reaction to a previous trigger message, but continuously try to reach the specified host on it's own. For this to work it is very important to **deactivate the firewall on the host system** so that the message can be received. After starting up ArielOS and setting up the network as usual, the MQTT message should be receivable by listening on the destination port with `netcat -u -l -p 1883`.
+
 ## MQTT Broker and Gateway Config
 
 One of the most popular and easiest to configure MQTT brokers is [mosquitto](https://projects.eclipse.org/projects/iot.mosquitto), which is therefore readily available on multiple platforms like Linux, Windows and MacOS. After installation it can be easily started on a custom port by running `mosquitto -p 1885`.
