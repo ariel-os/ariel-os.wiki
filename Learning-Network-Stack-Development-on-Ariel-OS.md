@@ -250,4 +250,10 @@ match unconnected.send(local, remote, &send_buf[..length as usize]).await{
 
 ## MQTT Broker and Gateway Config
 
-TODO: mosquitto broker
+One of the most popular and easiest to configure MQTT brokers is [mosquitto](https://projects.eclipse.org/projects/iot.mosquitto), which is therefore readily available on multiple platforms like Linux, Windows and MacOS. After installation it can be easily started on a custom port by running `mosquitto -p 1885`.
+
+Luckily the software also comes bundled with very simple publisher and subscriber clients which can be used for testing while the broker is running. For example:
+
+`mosquitto_sub -t 'test/topic'`
+
+`mosquitto_pub -t 'test/topic' -m 'hello world'`
