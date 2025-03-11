@@ -201,10 +201,6 @@ In the near future, a complete adoption of embedded_nal and embedded_nal_async i
 
 The complete code is available here: https://github.com/marvellousmarvolo/ariel-os/tree/network-stack-lerning/examples/embedded-nal-async-example
 
-## MQTT Broker
-
-TODO: mosquitto broker
-
 ## MQTT-SN Basics
 
 Besides the very popular main edition of the MQTT protocol ([currently version 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)) there is also a sister version which is intended for sensor networks and therefore appropriately named [MQTT-SN](https://groups.oasis-open.org/higherlogic/ws/public/document?document_id=66091). It is very comparable to MQTT 5 in structure and function but simpler and offers some additional functionality like connectionless sending. It is especially interesting for the current state of Ariel OS because it can use UDP (amongst others) instead of TCP and could therefore be implemented on top of the existing embedded_nal_async example.
@@ -223,3 +219,35 @@ To test the functionality of MQTT-SN against readily available gateway/broker se
 4. **Topic ID** (2 octets) – name or ID of topic on which to publish the data
 5. **Message ID** (2 octets) – only relevant for QoS 1 or 2, else 0x0000
 6. **Data** (n octets) – the payload to publish
+
+In order to build up the message in an environment without heap allocation, a buffer with sufficient size has to be made available first. Only then can the contents be assembled quasi-dynamically. After separately encoding all required strings, numbers and flags as u8 integers, they are then placed into the buffer in the correct order like so:
+
+```rust
+// PUBLISH = length, msg_type, flags, topic_id, msg_id, data
+let message = [length, msg_type, flags, 0, topic_id, 0, msg_id];
+
+for i in 0..7 {
+    send_buf[i] = message[i];
+}
+for i in 0..data.len() {
+    send_buf[7 + i] = data[i];
+}
+```
+
+Since the length of the message can be calculated exactly, the buffer will only be accessed up until this index when sending.
+
+```rust
+match unconnected.send(local, remote, &send_buf[..length as usize]).await{
+    Ok(()) => {
+        info!("Sent message");
+    }
+    Err(_) => {
+        info!("write error");
+        break;
+    }
+}
+```
+
+## MQTT Broker and Gateway Config
+
+TODO: mosquitto broker
