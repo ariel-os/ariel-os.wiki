@@ -259,3 +259,5 @@ Luckily the software also comes bundled with very simple publisher and subscribe
 `mosquitto_sub -t 'test/topic'`
 
 `mosquitto_pub -t 'test/topic' -m 'hello world'`
+
+Todo: [Paho](https://projects.eclipse.org/projects/iot.paho)
