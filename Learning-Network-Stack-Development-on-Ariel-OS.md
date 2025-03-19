@@ -256,9 +256,9 @@ One of the most popular and easiest to configure MQTT brokers is [mosquitto](htt
 
 Luckily the software also comes bundled with very simple publisher and subscriber clients which can be used for testing while the broker is running. For example:
 
-`mosquitto_sub -t 'test/topic' -p 1883` 
+`mosquitto_sub -t 'tt' -p 1883` 
 
-`mosquitto_pub -t 'test/topic' -p 1883 -m 'hello world'`
+`mosquitto_pub -t 'tt' -p 1883 -m 'hello world'`
 
 These tools are very simple CLI implementations and can be used with brokers other than mosquitto as well.
 
