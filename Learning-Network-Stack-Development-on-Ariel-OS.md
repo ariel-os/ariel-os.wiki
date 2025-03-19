@@ -266,4 +266,17 @@ To interface correctly with the MQTT-SN protocol, mosquitto relies on additional
 
 [HiveMQ Edge](https://github.com/hivemq/hivemq-edge) is another very feature rich broker-gateway assembly with MQTT-SN support. Besides the commercial release they also offer a free to use version that can be comfortably deployed via docker. Sadly, activating MQTT-SN specific features is not only tedious as it requires building a new docker image each time the config changes, but also error prone since the process crashes on certain message types. As it turned out, the error is [a known bug](https://github.com/hivemq/hivemq-edge/issues/716) that at the time of writing still has to be fixed, which is why I had to seek out yet another alternative.
 
-In the end, [EMQX](https://github.com/emqx/emqx) seemed to be the most mature of the MQTT brokers/gateways I tested. 
+In the end, [EMQX](https://github.com/emqx/emqx) seemed to be the most mature of the MQTT brokers/gateways I tested. It can also be deployed very easily with the following command:
+
+```sh
+$ docker run -d --name emqx \
+  -p 1883:1883 \
+  -p 1884:1884/udp \
+  -p 8083:8083 \
+  -p 8084:8084 \
+  -p 8883:8883 \
+  -p 18083:18083 \
+  emqx:latest
+```
+
+Please note the explicit mapping of **UDP port 1884** which is the default port for the MQTT-SN interface, that has to be activated manually via the UI once the deployment has finished. After logging in to `http://localhost:18083/` with the default username `admin` and password `public`, the MQTT-SN specific settings can be found under `Management -> Extensions -> Gateways -> MQTT-SN`.
