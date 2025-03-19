@@ -256,9 +256,9 @@ One of the most popular and easiest to configure MQTT brokers is [mosquitto](htt
 
 Luckily the software also comes bundled with very simple publisher and subscriber clients which can be used for testing while the broker is running. For example:
 
-`mosquitto_sub -t 'test/topic'`
+`mosquitto_sub -t 'test/topic' -p 1883` 
 
-`mosquitto_pub -t 'test/topic' -m 'hello world'`
+`mosquitto_pub -t 'test/topic' -p 1883 -m 'hello world'`
 
 These tools are very simple CLI implementations and can be used with brokers other than mosquitto as well.
 
@@ -279,4 +279,6 @@ $ docker run -d --name emqx \
   emqx:latest
 ```
 
-Please note the explicit mapping of **UDP port 1884** which is the default port for the MQTT-SN interface, that has to be activated manually via the UI once the deployment has finished. After logging in to `http://localhost:18083/` with the default username `admin` and password `public`, the MQTT-SN specific settings can be found under `Management -> Extensions -> Gateways -> MQTT-SN`.
+Please note the explicit mapping of **UDP port 1884** which is the default port for the MQTT-SN interface, that has to be activated manually via the UI once the deployment has finished. After logging in to `http://localhost:18083/` with the default username `admin` and password `public`, the MQTT-SN specific settings can be found under `Management -> Extensions -> Gateways -> MQTT-SN`. Under `Predefined Topic List` a Topic with ID 1 and short name `tt` can be created which is accessible as soon as the UDP listener on Port 1884 has been activated.
+
+Starting the `mosquitto_sub` as described above and the Ariel OS `mqtt-sn-example` as a corresponding publisher will then result in a transmission of the MQTT-SN encoded message ("Hello world") via UDP to the gateway, where it is translated into generic MQTT and then passed on to the subscriber.
