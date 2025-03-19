@@ -260,4 +260,7 @@ Luckily the software also comes bundled with very simple publisher and subscribe
 
 `mosquitto_pub -t 'test/topic' -m 'hello world'`
 
-Todo: [Paho](https://projects.eclipse.org/projects/iot.paho)
+These tools are very simple CLI implementations and can be used with brokers other than mosquitto as well.
+
+To interface correctly with the MQTT-SN protocol, mosquitto relies on additional gateway software, though. Luckily, there are numerous options, one of which is a project called [Paho](https://projects.eclipse.org/projects/iot.paho). Albeit relatively popular, there seems to be [only one project](https://github.com/eclipse-paho/paho.mqtt-sn.embedded-c) in the Paho family that explicitly supports MQTT-SN, which then unfortunately turned out to be not well maintained. While the initial setup worked despite of the lacking documentation, publishing with QoS -1 caused implausible errors which made me consider alternative solutions.
+
