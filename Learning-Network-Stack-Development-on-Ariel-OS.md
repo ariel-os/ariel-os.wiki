@@ -282,3 +282,5 @@ $ docker run -d --name emqx \
 Please note the explicit mapping of **UDP port 1884** which is the default port for the MQTT-SN interface, that has to be activated manually via the UI once the deployment has finished. After logging in to `http://localhost:18083/` with the default username `admin` and password `public`, the MQTT-SN specific settings can be found under `Management -> Extensions -> Gateways -> MQTT-SN`. Under `Predefined Topic List` a Topic with ID 1 and short name `tt` can be created which is accessible as soon as the UDP listener on Port 1884 has been activated.
 
 Starting the `mosquitto_sub` as described above and the Ariel OS `mqtt-sn-example` as a corresponding publisher will then result in a transmission of the MQTT-SN encoded message ("Hello world") via UDP to the gateway, where it is translated into generic MQTT and then passed on to the subscriber.
+
+TODO: bit parsing with bilge, filling order bug https://github.com/hecatia-elegua/bilge/issues/88
