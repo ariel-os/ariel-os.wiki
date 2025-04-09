@@ -283,4 +283,4 @@ Please note the explicit mapping of **UDP port 1884** which is the default port 
 
 Starting the `mosquitto_sub` as described above and the Ariel OS `mqtt-sn-example` as a corresponding publisher will then result in a transmission of the MQTT-SN encoded message ("Hello world") via UDP to the gateway, where it is translated into generic MQTT and then passed on to the subscriber.
 
-TODO: bit parsing with bilge, filling order bug https://github.com/hecatia-elegua/bilge/issues/88 , Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md
+TODO: bit parsing with bilge, filling order bug https://github.com/hecatia-elegua/bilge/issues/88 , Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
