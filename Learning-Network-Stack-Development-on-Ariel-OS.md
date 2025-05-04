@@ -283,4 +283,12 @@ Please note the explicit mapping of **UDP port 1884** which is the default port 
 
 Starting the `mosquitto_sub` as described above and the Ariel OS `mqtt-sn-example` as a corresponding publisher will then result in a transmission of the MQTT-SN encoded message ("Hello world") via UDP to the gateway, where it is translated into generic MQTT and then passed on to the subscriber.
 
+
+## Packet Parsing and Serialization
+
+After successfully establishing a test setup with a functioning broker, the development of a client prototype could now begin. The first step in designing a such a program that is compliant with the MQTT-SN specification was to enable the systematic serialization and de-serialization of packets. As a first step, I therefore tried modelling the necessary steps for both processes as a flowchart.
+
+![Flowchart SerDe](https://github.com/user-attachments/assets/10907520-ef45-4231-832e-4dd01ab186a4)
+
+
 TODO: bit parsing with bilge, filling order bug https://github.com/hecatia-elegua/bilge/issues/88 , Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
