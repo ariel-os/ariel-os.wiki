@@ -370,4 +370,12 @@ impl Header {
 }
 ```
 
-TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
+Since the Payload is not present in all Message Types and bilge does not support fields of variable length, it had to be handled and serialized separately. The data it contains is in all cases string based, therefore it may be represented by a simple `&str` (respectively a `&[u8]`-buffer in combination with an indexed length) where applicable. 
+
+In a final step, all three potential message parts have been assembled into another abstraction layer called "Packet". This is another enum that differentiates between all possible (according to the specification) packet variations and provides context aware delegation to handle the encoding and decoding respectively via pattern matching. The resulting code turned out to be much more verbose than expected, but since to my knowledge no library currently provides all these features at the same time, some effort to fill in the gaps is unavoidable.
+
+## State Machines
+
+
+TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, 
+pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
