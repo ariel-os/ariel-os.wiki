@@ -286,7 +286,15 @@ Starting the `mosquitto_sub` as described above and the Ariel OS `mqtt-sn-exampl
 
 ## Packet Parsing and Serialization
 
-After successfully establishing a test setup with a functioning broker, the development of a client prototype could now begin. The first step in designing a such a program that is compliant with the MQTT-SN specification was to enable the systematic serialization and de-serialization of packets. As a first step, I therefore tried modelling the necessary steps for both processes as a flowchart.
+After successfully establishing a test setup with a functioning broker, the development of a client prototype was now ready to begin. The first step in designing a such a program that is compliant with the MQTT-SN specification was to enable the systematic serialization and deserialization of packets. Since the packets have to be handled in a generalized way, I first decided to subdivide them in three parts: 
+
+1. The Header, which is defined by the specification as a combination of the total message length and the Message Type.
+2. The Message Variable Part (MVP), which contains all fields with a predefined length specific to a Message Type (except for the payload).
+3. The Payload, which is a context sensitive field of variable length only present in some Message Types.
+
+By structuring the MQTT-SN messages in this manner, each message type can be handled equally to a degree despite containing different fields. Especially the Header, that contains metadata essential to decoding a message, becomes easily addressable this way.
+
+On the basis of the aforementioned message decomposition, I therefore tried modelling the necessary steps for both derialization and deserialization in the flowchart below.
 
 ![Flowchart SerDe](https://github.com/user-attachments/assets/10907520-ef45-4231-832e-4dd01ab186a4)
 
