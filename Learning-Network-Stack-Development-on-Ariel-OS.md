@@ -298,5 +298,8 @@ On the basis of the aforementioned message decomposition, I therefore tried mode
 
 ![Flowchart SerDe](https://github.com/user-attachments/assets/10907520-ef45-4231-832e-4dd01ab186a4)
 
+Serialization is generally the more straightforward process of the two, since one can start by assembling already unencoded information as Rust structs. Since the Header contains the message length, which can only be calculated in the end, the Message Type and a potential Payload have to be determined first. Depending on the total length of its components, the Header will then have to be created before everything needs to be encoded in bytes and concatenated.
+
+Naturally, the deserialization process is similar, but essentially reversed. Starting with an encoded byte string, the first part to be read has to be the Header. Since there are two variants - a long and a short form - this has to be identified by a flag in the first byte. Afterwards, the total message length and type can be inferred. Splitting off the MVP and Payload then becomes trivial, but requires some sort of bitwise parser to result in structs that can be easily read from by the client.
 
 TODO: bit parsing with bilge, filling order bug https://github.com/hecatia-elegua/bilge/issues/88 , Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
