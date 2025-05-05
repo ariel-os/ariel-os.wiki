@@ -406,7 +406,7 @@ pub enum Packet<'a> {
 }
 ```
 
-## State Machines
+## Client State Machine
 
 
 TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, 
