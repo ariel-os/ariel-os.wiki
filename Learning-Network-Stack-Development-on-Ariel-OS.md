@@ -374,6 +374,38 @@ Since the Payload is not present in all Message Types and bilge does not support
 
 In a final step, all three potential message parts have been assembled into another abstraction layer called "Packet". This is another enum that differentiates between all possible (according to the specification) packet variations and provides context aware delegation to handle the encoding and decoding respectively via pattern matching. The resulting code turned out to be much more verbose than expected, but since to my knowledge no library currently provides all these features at the same time, some effort to fill in the gaps is unavoidable.
 
+```rust
+pub enum Packet<'a> {
+    Connect {
+        header: Header,
+        connect: Connect,
+        client_id: &'a str,
+    },
+    ConnAck {
+        header: Header,
+        conn_ack: ConnAck,
+    },
+    Publish {
+        header: Header,
+        publish: Publish,
+        data: &'a str,
+    },
+    Subscribe {
+        header: Header,
+        subscribe: Subscribe,
+        topic: &'a str, // long name, short name, id
+    },
+    SearchGw {
+        // delay sending randomly
+        header: Header,
+        search_gw: SearchGw,
+    },
+
+    [...]
+
+}
+```
+
 ## State Machines
 
 
