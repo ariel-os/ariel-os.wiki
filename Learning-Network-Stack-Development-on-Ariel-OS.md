@@ -332,4 +332,42 @@ pub struct Publish {
 }
 ```
 
+The polymorphic nature of the Header required some manual intervention, though. Because there are essentially two variations - a long and a short form - they had to be abstracted by being embedded into an overarching "Header" enum. This enum was in turn outfitted with methods delegating every instruction down to its receiving struct. This makes it possible to hide frequent checks behind generic function calls and offer a clean serialization API to the client application.
+
+```rust
+#[bitsize(32)]
+#[derive(TryFromBits, DebugBits, PartialEq)]
+pub struct HeaderLong {
+    msg_type: MsgType,
+    length: u24,
+}
+
+#[bitsize(16)]
+#[derive(TryFromBits, DebugBits, PartialEq)]
+pub struct HeaderShort {
+    msg_type: MsgType,
+    length: u8,
+}
+
+#[derive(Debug, PartialEq)]
+pub enum Header {
+    Long(HeaderLong),
+    Short(HeaderShort),
+}
+
+impl Header {
+
+[...]
+
+    pub fn to_be_bytes(&self) -> [u8; 4] {
+        let mut result: [u8; 4] = [0u8; 4];
+        match self {
+            Header::Long(long) => result.copy_from_slice(&long.value.to_be_bytes()[..4]),
+            Header::Short(short) => result.copy_from_slice(&short.value.to_be_bytes()[..2]),
+        }
+        result
+    }
+}
+```
+
 TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
