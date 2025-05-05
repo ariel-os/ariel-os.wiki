@@ -300,6 +300,20 @@ On the basis of the aforementioned message decomposition, I therefore tried mode
 
 Serialization is generally the more straightforward process of the two, since one can start by assembling already unencoded information as Rust structs. Since the Header contains the message length, which can only be calculated in the end, the Message Type and a potential Payload have to be determined first. Depending on the total length of its components, the Header will then have to be created before everything needs to be encoded in bytes and concatenated.
 
-Naturally, the deserialization process is similar, but essentially reversed. Starting with an encoded byte string, the first part to be read has to be the Header. Since there are two variants - a long and a short form - this has to be identified by a flag in the first byte. Afterwards, the total message length and type can be inferred. Splitting off the MVP and Payload then becomes trivial, but requires some sort of bitwise parser to result in structs that can be easily read from by the client.
+Naturally, the deserialization process is similar, but essentially reversed. Starting with an encoded byte string, the first part to be read has to be the Header. Since there are two variants - a long and a short form - this has to be identified by a flag in the first byte. Afterwards, the total message length and type can be inferred. Splitting off the MVP and Payload then becomes trivial, but requires some sort of byte string parser to result in structs that can be easily read from by the client.
+
+Because byte parsing is a quite common task, there are already a number of crates providing this functionality readily available. I have reviewed some of the most popular ones regarding their features and compromises and decided to use "[bilge](https://crates.io/crates/bilge)" for the time being. Compared to some of the other options, this crate is actively maintained, offers a simple to use API and provides constructors for byte strings as well as nested structures. On the downside, it does not support fields with arbitrary length and has a fixed byte-endianness, forcing the user to list attributes in a certain order.
+
+
+* https://crates.io/crates/nom
+* https://crates.io/crates/modular-bitfield
+* https://crates.io/crates/binrw
+* https://crates.io/crates/bit_field
+* https://crates.io/crates/bitfields
+* https://crates.io/crates/bitbybit
+* https://crates.io/crates/binary-layout
+* https://crates.io/crates/protocol
+* https://crates.io/crates/packet_rs
+* https://crates.io/crates/bilge
 
 TODO: bit parsing with bilge, filling order bug https://github.com/hecatia-elegua/bilge/issues/88 , Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
