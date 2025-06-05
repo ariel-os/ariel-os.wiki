@@ -1,5 +1,3 @@
-# Running on IoT-LAB
-
 > This guide has been written for [Ariel OS at commit `3d913505ad2dd5574997ece63ed1c8e5ae73ed1f`][ariel-os-rev]; it may or may not work with other versions.
 > Going through at least the [Getting Started][getting-started-book] and [Build System][build-system-book] manual pages is required before running firmware on IoT-LAB.
 
