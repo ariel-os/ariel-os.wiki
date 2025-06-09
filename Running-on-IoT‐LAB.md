@@ -10,6 +10,8 @@ IoT-LAB provides two means of interacting with it: through its REST API, or [thr
 `iotlabcli` is intended to be used either directly on your development machine, [with SSH][iot-lab-ssh] through a [gateway server][iot-lab-design-docs], or [using Jupyter notebooks][iot-lab-labs].
 In this guide, we are only concerned with using `iotlabcli` directly.
 
+If you cite IoT-LAB in an academic context, please use this reference: C. Adjih  et al. "_FIT IoT-LAB: A large scale open experimental IoT testbed_."  IEEE World Forum on Internet of Things, 2015.
+
 ### Boards Supported on IoT-LAB
 
 The following boards present on IoT-LAB are currently supported by Ariel OS:
