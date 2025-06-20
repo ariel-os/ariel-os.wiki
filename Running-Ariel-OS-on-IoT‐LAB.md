@@ -26,6 +26,8 @@ Refer to these pages to know the `board-id` of these boards and on which `site` 
 
 In this section, we present how to compile an Ariel OS example, run it on a board on IoT-LAB, and observe its debug output.
 
+### Prerequisites
+
 The first step is to install [`iotlabcli`][pypi-iotlabcli] on your development machine; this package provides multiple commands to work with IoT-LAB.
 Then, authenticate using `iotlab-auth` so that other `iotlab-*` commands know about [your account][iot-lab-login].
 
