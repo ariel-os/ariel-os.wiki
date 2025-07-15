@@ -408,6 +408,13 @@ pub enum Packet<'a> {
 
 ## Client State Machine
 
+To be fully compliant with the MQTT-SN specification and guide the users behavior while operating the client, there needs to be a way to control which actions are permitted in certain scenarios. The gateway tracks the connection state of each client and therefore only permits valid messages depending on the context. It thus makes sense to provide a similar mechanism for the client side.
+
+As can be seen in the diagram below, the client initially is in the "Disconnected" state. Receiving or publishing messages right away is generally not possible (with the exception of the special Quality-of-Service mode "-1") and requires a previous connection procedure with the gateway. Once this has succeeded, the client transitions into the "Active" state, which enables subscribing to topics, publishing messages, disconnecting, and more advanced functionalities not detailed here. The remaining states (i.e. "Asleep", "Lost", and "Awake") are optional and will be triggered by passive events like timeouts, that need to be set up beforehand.
+
+INSERT STATE TRANSITION DIAGRAM
+
+Modelling the above-mentioned conduct as code requires the implementation of a state machine. Rust provides a seemingly elegant way of dealing with problems like this with a programming pattern called "Type States". 
 
 TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, 
 pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
