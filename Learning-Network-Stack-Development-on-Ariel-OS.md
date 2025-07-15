@@ -412,7 +412,10 @@ To be fully compliant with the MQTT-SN specification and guide the users behavio
 
 As can be seen in the diagram below, the client initially is in the "Disconnected" state. Receiving or publishing messages right away is generally not possible (with the exception of the special Quality-of-Service mode "-1") and requires a previous connection procedure with the gateway. Once this has succeeded, the client transitions into the "Active" state, which enables subscribing to topics, publishing messages, disconnecting, and more advanced functionalities not detailed here. The remaining states (i.e. "Asleep", "Lost", and "Awake") are optional and will be triggered by passive events like timeouts, that need to be set up beforehand.
 
-INSERT STATE TRANSITION DIAGRAM
+
+<img width="877" height="578" alt="image" src="https://github.com/user-attachments/assets/15358907-60a3-46a6-a93d-2ee5b6be1d93" />
+
+<sup>Image taken from [MQTT-SN specification, p.25](https://groups.oasis-open.org/higherlogic/ws/public/download/66091/MQTT-SN_spec_v1.2.pdf])</sup>
 
 Modelling the above-mentioned conduct as code requires the implementation of a state machine. Rust provides a seemingly elegant way of dealing with problems like these with a programming pattern called "Type States". This involves adding a state-property to the struct representing the MQTT-SN client. But instead of adding it as a simple struct attribute which unnecessarily takes up precious memory it is instead embedded into the type itself. By implementing differently typed versions of the struct, each one can have methods specific to this implementation preventing their use in inappropriate states.
 
