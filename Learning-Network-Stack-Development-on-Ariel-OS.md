@@ -414,7 +414,29 @@ As can be seen in the diagram below, the client initially is in the "Disconnecte
 
 INSERT STATE TRANSITION DIAGRAM
 
-Modelling the above-mentioned conduct as code requires the implementation of a state machine. Rust provides a seemingly elegant way of dealing with problems like this with a programming pattern called "Type States". 
+Modelling the above-mentioned conduct as code requires the implementation of a state machine. Rust provides a seemingly elegant way of dealing with problems like these with a programming pattern called "Type States". This involves adding a state-property to the struct representing the MQTT-SN client. But instead of adding it as a simple struct attribute which unnecessarily takes up precious memory it is instead embedded into the type itself. By implementing differently typed versions of the struct, each one can have methods specific to this implementation preventing their use in inappropriate states.
+
+```rust
+struct MqttSn<State = Disconnected>{
+    [...]
+    _state: PhantomData<State>
+}
+
+[...]
+
+impl MqttSn<Disconnected>{
+    pub fn connect() -> Self{
+        [...]
+        MqttSn<Active>{...}
+    }
+}
+
+impl MqttSn<Active>{
+    [...]
+}
+```
+
+Unfortunately, this solution comes with a series of caveats. 
 
 TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, 
 pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
