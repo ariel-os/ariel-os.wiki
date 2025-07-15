@@ -412,7 +412,6 @@ To be fully compliant with the MQTT-SN specification and guide the users behavio
 
 As can be seen in the diagram below, the client initially is in the "Disconnected" state. Receiving or publishing messages right away is generally not possible (with the exception of the special Quality-of-Service mode "-1") and requires a previous connection procedure with the gateway. Once this has succeeded, the client transitions into the "Active" state, which enables subscribing to topics, publishing messages, disconnecting, and more advanced functionalities not detailed here. The remaining states (i.e. "Asleep", "Lost", and "Awake") are optional and will be triggered by passive events like timeouts, that need to be set up beforehand.
 
-
 <img width="877" height="578" alt="image" src="https://github.com/user-attachments/assets/15358907-60a3-46a6-a93d-2ee5b6be1d93" />
 
 <sup>Image taken from [MQTT-SN specification, p.25](https://groups.oasis-open.org/higherlogic/ws/public/download/66091/MQTT-SN_spec_v1.2.pdf])</sup>
@@ -428,18 +427,23 @@ struct MqttSn<State = Disconnected>{
 [...]
 
 impl MqttSn<Disconnected>{
-    pub fn connect() -> Self{
+    pub fn connect(self) -> Self<Active>{
         [...]
-        MqttSn<Active>{...}
+        MqttSn{...}
     }
 }
 
 impl MqttSn<Active>{
-    [...]
+    pub fn disconnect(self) -> Self<Disconnected>{
+        [...]
+        MqttSn{...}
+    }
 }
 ```
 
-Unfortunately, this solution comes with a series of caveats. 
+Unfortunately, this solution comes with a series of caveats. This pattern always requires to return "Self" whenever changing state, which means in practice that the struct will have to be recreated each time reflecting the new type. So to overwrite the previous version of the struct, all of their relevant properties must then be owned by the new version. This however only works in a deterministic environment, where we are guaranteed to eventually perform a state change. In the current scenario though, we are dependent on the gateway server which may or may not respond to a request issued over the network. Returning an Option or a Result unfortunately does not solve the problem here,
 
-TODO: Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, 
+
+TODO: Enum Variant States
+Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md, 
 pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
