@@ -1,4 +1,4 @@
-Below is a list of tentative subjects for writing a thesis (Masters/Bachelor) or a software project around Ariel-OS and embedded Rust. For more details on available topics, contact emmanuel.baccelli@fu-berlin.de and/or another Ariel OS maintainer.
+Below is a unsorted list of tentative subjects for writing a thesis (Masters/Bachelor) or a software project around Ariel-OS and embedded Rust. For more details on available topics, contact emmanuel.baccelli@fu-berlin.de and/or another Ariel OS maintainer.
 
 - Security: [DTLS](https://datatracker.ietf.org/doc/html/rfc8094) no_std, no alloc implementation 
 - CI: add Hardware-in-the-Loop support
