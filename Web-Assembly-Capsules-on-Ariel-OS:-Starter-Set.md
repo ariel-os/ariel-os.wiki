@@ -1,6 +1,6 @@
 ## Recommended Setup
 
-It is assumed your system is Ariel OS ready (see [text](https://ariel-os.github.io/ariel-os/dev/docs/book/getting-started.html)).
+It is assumed your system is Ariel OS ready (see [starter guide](https://ariel-os.github.io/ariel-os/dev/docs/book/getting-started.html)).
 
 To reproduce this guide, you must use a board with enough memory.
 By default we recommend the [nrf52840-dk](https://ariel-os.github.io/ariel-os/dev/docs/book/boards/nrf52840dk.html) board.
