@@ -25,4 +25,4 @@ TO DO
 
 ## Next Steps & On-going Work
 
-We are currently working on upstreaming generic WASM capsule support into the Ariel OS main branch. For instance, see [#1141](https://github.com/ariel-os/ariel-os/issues/1141). Comments and contributions are welcome! Contact us via GitHub or chat us up on [text](https://matrix.to/#/#ariel-os:matrix.org). 
+We are currently working on upstreaming generic WASM capsule support into the Ariel OS main branch. For instance, see [#1141](https://github.com/ariel-os/ariel-os/issues/1141). Comments and contributions are welcome! Contact us via GitHub or chat us up on [Matrix](https://matrix.to/#/#ariel-os:matrix.org). 
