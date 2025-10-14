@@ -9,7 +9,7 @@ Other boards such as XXX, YYY may also be used.
 Yet other boards could be applicable, but are untested.
 Known boards that will not work: the Pico 1, because it lacks support for atomics.
 
-## Embedded Web Assembly Capsules (EWAC)
+## Tiny Embedded Web Assembly Capsules
 
 ### Brief Overview
 
