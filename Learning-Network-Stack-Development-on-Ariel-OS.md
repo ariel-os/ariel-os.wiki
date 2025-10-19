@@ -441,7 +441,9 @@ impl MqttSn<Active>{
 }
 ```
 
-Unfortunately, this solution comes with a series of caveats. This pattern always requires to return "Self" whenever changing state, which means in practice that the struct will have to be recreated each time reflecting the new type. So to overwrite the previous version of the struct, all of their relevant properties must then be owned by the new version. This however only works in a deterministic environment, where we are guaranteed to eventually perform a state change. In the current scenario though, we are dependent on the gateway server which may or may not respond to a request issued over the network. Returning an Option or a Result unfortunately does not solve the problem here,
+Unfortunately, this solution comes with a series of caveats. This pattern always requires to return "Self<...>" whenever changing state, which means in practice that the struct will have to be recreated each time reflecting the new type. So to overwrite the previous version of the struct, all of their relevant properties must then be owned by the new version. This however only works in a deterministic environment, where we are guaranteed to eventually perform a state change. In the current scenario though, we are dependent on the gateway server which may or may not respond to a request issued over the network. Returning an Option or a Result unfortunately does not solve the problem here, since the contained value of "Self" will always be consumed at the end of the method-call due to Rust's ownership model.
+
+Cancellation-Safety
 
 
 TODO: Enum Variant States
