@@ -449,6 +449,13 @@ TODO: Enum Variant States
 
 ## Adding Concurrency
 
+* keep alive mechanism
+* possible to miss PingReq during synchronous message handling
+* -> need to decouple handling from message reception
+* useful to operate multiple clients over the same connection at the same time (e.g. controlling different HW actuators/sensors)
+* require to multiplex topics to different clients at the same time and identify message affiliation
+* complex internal messaging system, consisting of bi-directional queues and independent asynchronous tasks 
+
 
 Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md,
 
