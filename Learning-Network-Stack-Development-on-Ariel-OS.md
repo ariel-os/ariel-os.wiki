@@ -460,3 +460,5 @@ TODO: Enum Variant States
 Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md,
 
 pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
+
+NAT timeout 120s => bridge networking, broker with host config, keepalive < 120s
