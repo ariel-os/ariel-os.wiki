@@ -462,3 +462,15 @@ Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/t
 pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
 
 NAT timeout 120s => bridge networking, broker with host config, keepalive < 120s
+
+```
+docker run -d \
+  --name homeassistant \
+  --privileged \
+  --restart=unless-stopped \
+  -e TZ=Europe/Berlin \
+  -v /home/<USER>/.home_assistant:/config \
+  -v /run/dbus:/run/dbus:ro \
+  --network=host \
+  ghcr.io/home-assistant/home-assistant:stable
+```
