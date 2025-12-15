@@ -463,6 +463,11 @@ pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/
 
 NAT timeout 120s => bridge networking, broker with host config, keepalive < 120s
 
+sudo cat /proc/sys/net/ipv4/netfilter/ip_conntrack_udp_*
+
+sudo sysctl -w net.ipv4.ip_forward=1 (edited)
+
+
 ```
 docker run -d \
   --name homeassistant \
