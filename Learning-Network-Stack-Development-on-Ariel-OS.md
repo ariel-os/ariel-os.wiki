@@ -445,9 +445,32 @@ Unfortunately, this solution comes with a series of caveats. This pattern always
 
 This specific issue is well known in asynchronous programming contexts by the term "Cancellation-Unsafety" - or rather by it's opposite "Cancellation-Safety". According to an [article by the Oxide Computer Company](https://rfd.shared.oxide.computer/rfd/400), "a future is cancel-safe if it can be dropped before being completed, without any implications for the rest of the system". So by having the possibility of not proceeding with the state change - e.g. when the request happens to be interrupted by a timeout, or even if it returns a rejection from the broker - the system can not continue when using Type States. To make the application cancel-safe, the state therefore has to be managed in the conventional way, i.e. by introducing a dedicated struct attribute which is checked on each method call.
 
-TODO: Enum Variant States
+```rust
+enum State {
+	#[default]
+	Disconnected,
+	Active,
+}
+
+[...]
+
+fn check_state(&self, state: State) -> Result<(), Error> {
+	if self.state != state {
+	return Err(Error::InvalidState);
+	}
+	Ok(())
+}
+```
+
+Instead of having differently typed variants of the main struct containing only a sensible selection of applicable methods, the state needs to be checked actively according to the calling context. This can be simplified by defining a function like the above `check_state()`, which takes the desired state as an argument and returns an Error whenever some other state is present. The state itself is represented by an Enum with distinct variants and saved in the overarching MqttSn struct. Currently, only two states (namely Disconnected and Active) are available, since the advanced sleep and keepalive mechanisms have not yet been taken into account.
 
 ## Adding Concurrency
+
+Up until now, the MQTT-SN client has been built in a non-concurrent, synchronous way: while Ariel OS natively supports spawning multiple tasks via an internal executor, each one of these tasks would then need to maintain it's own MQTT connection and it's own state while reacting to instructions in a linear fashion. Apart from being uneconomical regarding system resources, this setup is also error prone when it comes to processing messages, because there is currently no way of buffering or dynamically reacting to unexpected or urgent MQTT payloads. One example is the keepalive mechanism, which requires the client to send and receive Ping messages in order to signal to the gateway, that it is still connected. Missing out on such a message could result in the client being disconnected involuntarily.
+
+Another useful feature for more complex applications would be to multiplex topic specific messages to different tasks while maintaining the same overarching connection. This would come in handy in case there are several sensors or actuators connected to the same microcontroller, which has independent device specific logic encapsulated in individual tasks. The system would therefore profit from decoupling the sending and reception of messages — which should be centralized — from handling them — which should be done individually.
+
+The caveat of building a truly asynchronous system however is that the tasks need to be able to pass data like payloads and instructions among each other for it to work. Since each task must be able to communicate with the central MQTT-SN messenger bi-directionally, a minimum of two queues per handler is necessary. This results in an immensly increased overall complexity for the client library and requires a complete overhaul of the software architecture.
 
 * keep alive mechanism
 * possible to miss PingReq during synchronous message handling
