@@ -468,37 +468,6 @@ Instead of having differently typed variants of the main struct containing only 
 
 Up until now, the MQTT-SN client has been built in a non-concurrent, synchronous way: while Ariel OS natively supports spawning multiple tasks via an internal executor, each one of these tasks would then need to maintain it's own MQTT connection and it's own state while reacting to instructions in a linear fashion. Apart from being uneconomical regarding system resources, this setup is also error prone when it comes to processing messages, because there is currently no way of buffering or dynamically reacting to unexpected or urgent MQTT payloads. One example is the keepalive mechanism, which requires the client to send and receive Ping messages in order to signal to the gateway, that it is still connected. Missing out on such a message could result in the client being disconnected involuntarily.
 
-Another useful feature for more complex applications would be to multiplex topic specific messages to different tasks while maintaining the same overarching connection. This would come in handy in case there are several sensors or actuators connected to the same microcontroller, which has independent device specific logic encapsulated in individual tasks. The system would therefore profit from decoupling the sending and reception of messages — which should be centralized — from handling them — which should be done individually.
+Another useful feature for more complex applications would be to multiplex topic specific messages to different tasks while maintaining the same overarching connection. This would come in handy in case there are several sensors or actuators connected to the same microcontroller, which has independent device specific logic encapsulated in individual tasks. The system would therefore profit from decoupling the sending and reception of messages, which should be centralized, from handling them, which should be done individually.
 
-The caveat of building a truly asynchronous system however is that the tasks need to be able to pass data like payloads and instructions among each other for it to work. Since each task must be able to communicate with the central MQTT-SN messenger bi-directionally, a minimum of two queues per handler is necessary. This results in an immensly increased overall complexity for the client library and requires a complete overhaul of the software architecture.
-
-* keep alive mechanism
-* possible to miss PingReq during synchronous message handling
-* -> need to decouple handling from message reception
-* useful to operate multiple clients over the same connection at the same time (e.g. controlling different HW actuators/sensors)
-* require to multiplex topics to different clients at the same time and identify message affiliation
-* complex internal messaging system, consisting of bi-directional queues and independent asynchronous tasks 
-
-
-Unit Tests on Ariel OS https://github.com/ariel-os/ariel-os/blob/main/book/src/testing.md,
-
-pros/cons of different bitfield libraries https://hecatia-elegua.github.io/blog/no-more-bit-fiddling/
-
-NAT timeout 120s => bridge networking, broker with host config, keepalive < 120s
-
-sudo cat /proc/sys/net/ipv4/netfilter/ip_conntrack_udp_*
-
-sudo sysctl -w net.ipv4.ip_forward=1 (edited)
-
-
-```
-docker run -d \
-  --name homeassistant \
-  --privileged \
-  --restart=unless-stopped \
-  -e TZ=Europe/Berlin \
-  -v /home/<USER>/.home_assistant:/config \
-  -v /run/dbus:/run/dbus:ro \
-  --network=host \
-  ghcr.io/home-assistant/home-assistant:stable
-```
+The caveat of building a truly asynchronous system however is that the tasks need to be able to pass data like payloads and instructions among each other for it to work. Since each task must be able to communicate with the central MQTT-SN messenger bi-directionally, a minimum of two queues per handler is necessary. Also, since tasks should not only be able to subscribe to topics exclusively but — if so desired — also be able to receive the same messages already delivered to other tasks, payloads have to be pre-sorted and multiplexed according to some central registration procedure. This results in an immensely increased overall complexity for the client library and requires a complete overhaul of the software architecture.
