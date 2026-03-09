@@ -77,7 +77,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [
 ```
 
 ### cargo patch
-Ariel OS packages specific versions of some crates. An out-of-tree application should reference those same libraries, or linker errors will arise. Locate the ariel-os-cargo.toml file in the Ariel OS git and copy any content in its `[patch.crates-io]` block. Some of these patches may be unused and will generate a warning. You can uncomment these lines.
+Ariel OS packages specific versions of some crates. An out-of-tree application should reference those same libraries, or linker errors will arise. Locate the ariel-os-cargo.toml file in the Ariel OS git and copy any content in its `[patch.crates-io]` block. Some of these patches may be unused and will generate a warning. You can comment these lines.
 
 ### Final Cargo.toml file example
 ```
@@ -110,12 +110,12 @@ default = [
     "ariel-os/idle-threads",
 ]
 
-######## The patches below this line are copied from the Cargo.toml of Ariel OS #########
+######## The patches below this line are copied from ariel-os-cargo.toml of Ariel OS #########
 [patch.crates-io]
 # ariel-os embassy forks
 
 # includes bt-hci 0.6.0 update
-#cyw43 = { git = "https://github.com/ariel-os/embassy", rev = "603583d9" }
+#cyw43 = { git = "https://github.com/ariel-os/embassy", rev = "603583d9" } # Is commented because it generates a warning for being unused
 
 # branch = "embassy-hal-internal-v0.3.0+ariel-os"
 embassy-hal-internal = { git = "https://github.com/ariel-os/embassy", rev = "0feffeb3c90748112a64c6570a39e1251311accb" }
