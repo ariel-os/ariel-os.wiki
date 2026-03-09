@@ -1,5 +1,8 @@
 This document describes how the current version of Laze can be used to create a working Cargo setup, allowing integration with more IDEs (RustRover was used to verify) to give auto-complete and test support. Also allows simply running cargo build/run/test etc from the command line.
 
+# Prerequisites
+The edits suggested in this document may actually break the laze build, so any changes suggested here should be commented out in order to repeat the process after the first run.
+
 # Exporting Laze
 We start by creating a vscode export from Laze, using the build command. In this example the espressif-esp32-s3-devkitc-1 board is used:
 ```laze build -b espressif-esp32-s3-devkitc-1 vscode-config ```
