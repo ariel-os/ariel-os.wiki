@@ -10,7 +10,7 @@ Below is a unsorted list of tentative subjects for writing a thesis (Masters/Bac
 - Build system: automate generation of a software bill of materials ([SBOM](https://scribesecurity.com/sbom/standard-formats/#swid-tag)) for any laze -C examples/foo invocation. Starting point: things like [cargo tree](https://doc.rust-lang.org/cargo/commands/cargo-tree.html) and [sbom-rs](https://github.com/psastras/sbom-rs)
 - Cryptography: [rustcrypto](https://github.com/rustcrypto) integration and benchmarks
 - Hardware support: embedded-hal-async support for the [atsamd crate](https://github.com/atsamd-rs/atsamd/pull/635) to add MicroChip hardware support, focus first on SAMD51, SAML21 or SAME54
-- Edhe AI / TinyML: rustify + integrate the on-device benchmark worker of [RIOT-ML](https://github.com/TinyPART/RIOT-ML) (using FFI to call the ML model in C)
+- Edge AI / TinyML: rustify + integrate the on-device benchmark worker of [RIOT-ML](https://github.com/TinyPART/RIOT-ML) (using FFI to call the ML model in C)
 - Application layer connectivity: add [Matter](https://github.com/project-chip/connectedhomeip) support, for example based on [rs-matter](https://github.com/project-chip/rs-matter), for which an incomplete port to RIOT was started [here](https://github.com/RIOT-OS/rust-riot-wrappers/pull/92/files)
 - Power Management, low-power support. Design and implement a practical, portable power management solution. Something like [RIOT's pm_layered](https://doc.riot-os.org/group__sys__pm__layered.html) but awesome.
 - Application layer: integrate WASM support (also see post on [no_std and wasm](https://hackmd.io/@alxiong/rust-no-std))
