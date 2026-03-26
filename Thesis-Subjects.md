@@ -20,5 +20,6 @@ Below is a unsorted list of tentative subjects for writing a thesis (Masters/Bac
 - Network protocol: async mqtt client (add async to [minimq](https://github.com/quartiq/minimq)?)
 - Network: setup and demo [HomeAssistant](https://www.home-assistant.io/) integration for applicable boards and sensors supported by Ariel OS, e.g. via MQTT or via [BTHome](https://www.home-assistant.io/integrations/bthome/)
 - Hardware support: add MPU support on several microcontroller architectures (e.g. Cortex-M and RISC-V). Goals: stack smashing protection, and/or sandboxing some processes
+- Browser: integrate the use of [WebUSB](https://github.com/surban/webusb-web) or equivalents to facilitate interaction with Ariel OS devices in dev workflows.
 
 *Hint: did you also take a look at the [good first issues](https://github.com/future-proof-iot/RIOT-rs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) in the repo?*
