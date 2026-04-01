@@ -1,4 +1,4 @@
-> This guide has been written for [Ariel OS at commit `3d913505ad2dd5574997ece63ed1c8e5ae73ed1f`][ariel-os-rev]; it may or may not work with other versions.
+> This guide has been written for [Ariel OS at commit `bbf1ee03e95527974af1bd81fe19c80548ee296b`][ariel-os-rev]; it may or may not work with other versions.
 > Going through at least the [Getting Started][getting-started-book] and [Build System][build-system-book] manual pages is required before running firmware on IoT-LAB.
 
 ## About IoT-LAB
@@ -84,7 +84,7 @@ When an experiment is actively running, the debug output can be obtained in real
 
 It is additionally possible to [use SSH tunneling][iot-lab-ssh-tunneling] to pipe the debug output to your development machine.
 
-[ariel-os-rev]: https://github.com/ariel-os/ariel-os/commit/3d913505ad2dd5574997ece63ed1c8e5ae73ed1f
+[ariel-os-rev]: https://github.com/ariel-os/ariel-os/commit/bbf1ee03e95527974af1bd81fe19c80548ee296b
 [getting-started-book]: https://ariel-os.github.io/ariel-os/dev/docs/book/getting-started.html
 [build-system-book]: https://ariel-os.github.io/ariel-os/dev/docs/book/build-system.html
 [iot-lab-homepage]: https://www.iot-lab.info/
