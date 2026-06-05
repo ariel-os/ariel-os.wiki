@@ -1,4 +1,4 @@
-> This guide has been written for [Ariel OS at commit `bbf1ee03e95527974af1bd81fe19c80548ee296b`][ariel-os-rev]; it may or may not work with other versions.
+> This guide has been written for [Ariel OS at commit `8b21ea931ba260f9c539b7cdc53df851e69b0033`][ariel-os-rev]; it may or may not work with other versions.
 > Going through at least the [Getting Started][getting-started-book] and [Build System][build-system-book] manual pages is required before running firmware on IoT-LAB.
 
 ## About IoT-LAB
@@ -24,7 +24,7 @@ Refer to these pages to know the `board-id` of these boards and on which `site` 
 
 ## Running Firmware on IoT-LAB
 
-In this section, we present how to compile an Ariel OS example, run it on a board on IoT-LAB, and observe its debug output.
+In this section, we present how to compile an Ariel OS example, run it on a board on IoT-LAB, and observe its logging output.
 
 ### Prerequisites
 
@@ -59,14 +59,14 @@ iotlab-experiment submit -n <experiment-name> -d <experiment-duration> -l <site>
 
 ### Compiling and Running
 
-Compiling for IoT-LAB does not require anything specific, except enabling the debug output over UART.
+Compiling for IoT-LAB does not require anything specific, except enabling logging over UART.
 The following compiles the `log` example as appropriate (this command must be run in a clone of the Ariel OS repository):
 
 ```sh
-laze -C examples/log build -s debug-uart -b nrf52840dk -v
+laze -C examples/log build -s logging-over-uart -b nrf52840dk -v
 ```
 
-> The `debug-uart` laze module is currently undocumented in Ariel OS and its behavior and name may change at any time.
+> The usage of the `logging-over-uart` laze module is currently undocumented in Ariel OS for IoT-LAB's boards and its behavior and name may change at any time.
 > The board-specific UART configuration required for IoT-LAB is currently hard-coded, and will likely require additional configuration in the future.
 
 The above command results in an ELF file (whose path can be read from its output), in `build/bin`.
@@ -78,13 +78,13 @@ iotlab-node -l <site>,<board-id>,<node-id> --flash <elf-file-path>
 
 > This command can be chained with the previous one using `&&`, so that registering an experiment and running it is a single operation.
 
-### Observing the Debug Output
+### Observing the Logging Output
 
-When an experiment is actively running, the debug output can be obtained in real time in the web interface: click on a running experiment on [your dashboard][iot-lab-dashboard], and then click on the terminal icon on individual nodes.
+When an experiment is actively running, the logging output can be obtained in real time in the web interface: click on a running experiment on [your dashboard][iot-lab-dashboard], and then click on the terminal icon on individual nodes.
 
-It is additionally possible to [use SSH tunneling][iot-lab-ssh-tunneling] to pipe the debug output to your development machine.
+It is additionally possible to [use SSH tunneling][iot-lab-ssh-tunneling] to pipe the logging output to your development machine.
 
-[ariel-os-rev]: https://github.com/ariel-os/ariel-os/commit/bbf1ee03e95527974af1bd81fe19c80548ee296b
+[ariel-os-rev]: https://github.com/ariel-os/ariel-os/commit/8b21ea931ba260f9c539b7cdc53df851e69b0033
 [getting-started-book]: https://ariel-os.github.io/ariel-os/dev/docs/book/getting-started.html
 [build-system-book]: https://ariel-os.github.io/ariel-os/dev/docs/book/build-system.html
 [iot-lab-homepage]: https://www.iot-lab.info/
