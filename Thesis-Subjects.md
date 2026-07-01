@@ -13,7 +13,7 @@ Below is a unsorted list of tentative subjects for writing a thesis (Masters/Bac
 - Edge AI / TinyML: extend support of [Ariel-ML](https://github.com/ariel-os/Ariel-ML) to more models, more hardware. Swap IREE engine with more Rust-oriented equivalents eg [microflow-rs](https://github.com/matteocarnelos/microflow-rs)
 - Application layer connectivity: add [Matter](https://github.com/project-chip/connectedhomeip) support, for example based on [rs-matter](https://github.com/project-chip/rs-matter), for which an incomplete port to RIOT was started [here](https://github.com/RIOT-OS/rust-riot-wrappers/pull/92/files)
 - Power Management, low-power support. Design and implement a practical, portable power management solution. Something like [RIOT's pm_layered](https://doc.riot-os.org/group__sys__pm__layered.html) but awesome.
-- Application layer: integrate/extend WASM support. Also see on-going work at (treVM)[https://github.com/ariel-os/trevm]
+- Application layer: integrate/extend WASM support. Also see on-going work at [treVM](https://github.com/ariel-os/trevm)
 - Application layer: some kind of webserver "hosted" on Ariel OS devices (Bachelor)
 - Post-quantum crypto: integrate and evaluate hash-based signatures (for instance [LMS](https://github.com/Fraunhofer-AISEC/hbs-lms-rust))
 - Network: add [BTHome](https://lwn.net/Articles/925125/) support eg on top of an integration of [trouBLE](https://github.com/embassy-rs/trouble), with security layer (e.g. using IETF stack COSE, EDHOC) above/independent of Bluetooth security
