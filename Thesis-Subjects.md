@@ -3,6 +3,7 @@ Below is a unsorted list of tentative subjects for writing a thesis (Masters/Bac
 - Time synchronization: Lingua Franca reactor (no_std, no alloc version for [this](https://github.com/lf-lang/reactor-rs) or [that](https://github.com/erlingrj/reactor-uc ))
 - Link layer: integrate and test LoRa support, e.g. with [lora-rs](https://github.com/lora-rs/lora-rs) crates
 - Link layer: integrate and test 802.15.4 support
+- Network layer: integrate [MeshCore](https://github.com/meshcore-dev/meshcore) support for simple mesh networking on top of LoRa
 - Network layer: add [Meshtastic](https://meshtastic.org/) support for mesh networking on top of LoRa, e.g. similar to what was attempted [here](https://pointinthecloud.com/2024-07-24-000000.html)
 - Security: [DTLS](https://datatracker.ietf.org/doc/html/rfc8094) no_std, no alloc implementation 
 - CI: add/extend Hardware-in-the-Loop support
