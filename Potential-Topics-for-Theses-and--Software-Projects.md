@@ -1,4 +1,4 @@
-Below is a unsorted list of tentative subjects for writing a thesis (Masters/Bachelor) or a software project around Ariel-OS and embedded Rust. For more details on available topics, contact emmanuel.baccelli@fu-berlin.de and/or another Ariel OS maintainer.
+Below is a unsorted, more or less up to date list of tentative subjects for writing a thesis (Masters/Bachelor) or a software project around Ariel-OS and embedded Rust. For more details on available topics, contact emmanuel.baccelli@fu-berlin.de and/or another Ariel OS maintainer.
 
 - Time synchronization: Lingua Franca reactor (no_std, no alloc version for [this](https://github.com/lf-lang/reactor-rs) or [that](https://github.com/erlingrj/reactor-uc ))
 - Link layer: integrate and test LoRa support, e.g. with [lora-rs](https://github.com/lora-rs/lora-rs) crates
